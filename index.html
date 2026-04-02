@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GitHub Finder</title>
+    <!-- Style -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>GitHub Finder</h1>
+
+      <div class="search-box">
+        <input
+          type="text"
+          id="usernameInput"
+          placeholder="Enter GitHub username..."
+        />
+        <button id="searchBtn">Search</button>
+      </div>
+
+      <p id="error-msg">User not found!</p>
+
+      <div id="result">
+        <img id="userAvatar" class="avatar" src="" alt="Avatar" />
+        <h2 id="userName"></h2>
+        <p id="userBio" class="bio"></p>
+
+        <div class="stats">
+          <div class="stat-item">
+            <strong id="reposCount">0</strong>
+            <span>Repos</span>
+          </div>
+          <div class="stat-item">
+            <strong id="followersCount">0</strong>
+            <span>Followers</span>
+          </div>
+          <div class="stat-item">
+            <strong id="followingCount">0</strong>
+            <span>Following</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Script -->
+    <script src="script.js"></script>
+  </body>
+</html>
