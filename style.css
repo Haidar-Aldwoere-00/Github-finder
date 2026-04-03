@@ -53,13 +53,12 @@ button:hover {
   background-color: #2ea043;
 }
 
-/* Profile Card */
 #result {
   background-color: #161b22;
   border: 1px solid #30363d;
   border-radius: 12px;
   padding: 25px;
-  display: none; /* Keep hidden until search */
+  display: none;
   transition: all 0.3s ease;
 }
 .avatar {
@@ -97,6 +96,28 @@ h2 {
 .stat-item span {
   color: #8b949e;
   font-size: 0.8rem;
+}
+#repos-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 15px;
+  justify-content: center;
+}
+#repos-list a {
+  background-color: #21262d;
+  color: #58a6ff;
+  padding: 5px 12px;
+  border-radius: 20px;
+  border: 1px solid #30363d;
+  text-decoration: none;
+  font-size: 0.8rem;
+  transition: 0.3s;
+}
+
+#repos-list a:hover {
+  background-color: #30363d;
+  border-color: #8b949e;
 }
 
 #error-msg {

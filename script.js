@@ -7,18 +7,41 @@ let usernameInput = document.querySelector("#usernameInput"),
   bioElement = document.querySelector("#userBio"),
   reposCount = document.querySelector("#reposCount"),
   followersCount = document.querySelector("#followersCount"),
-  errormsg = document.querySelector("#error-msg");
+  errormsg = document.querySelector("#error-msg"),
+  reposList = document.querySelector("#repos-list");
 
 async function getUserData() {
-  let response = await fetch(
-    `https://api.github.com/users/${usernameInput.value}`,
-  );
-  if (response.ok === true) {
-    let data = await response.json();
-    return data;
-  } else {
-    errormsg.style.display = "block";
-    resultContainer.style.display = "none";
+  try {
+    let response = await fetch(
+      `https://api.github.com/users/${usernameInput.value}`,
+    );
+    if (response.ok) {
+      return await response.json();
+    } else {
+      errormsg.style.display = "block";
+      resultContainer.style.display = "none";
+      return null;
+    }
+  } catch (error) {
+    return null;
+  }
+}
+async function getRepos() {
+  try {
+    let response = await fetch(
+      `https://api.github.com/users/${usernameInput.value}/repos?sort=created&per_page=5`,
+    );
+    let repoData = await response.json();
+    reposList.innerHTML = "";
+    repoData.forEach((repo) => {
+      let repoLink = document.createElement(`a`);
+      repoLink.textContent = repo.name;
+      repoLink.href = repo.html_url;
+      repoLink.target = "_blank";
+      reposList.appendChild(repoLink);
+    });
+  } catch (error) {
+    console.log("Error fetching repos:", error);
   }
 }
 
@@ -32,8 +55,9 @@ searchButton.addEventListener("click", async () => {
     followersCount.textContent = `Followers: ${data.followers}`;
     resultContainer.style.display = "block";
     errormsg.style.display = "none";
+    await getRepos(usernameInput.value);
+    usernameInput.value = "";
   }
-  usernameInput.value = "";
 });
 
 usernameInput.addEventListener("keydown", (event) => {
